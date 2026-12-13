@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "castcrafter_guard",
+  "version": "1.0.0",
+  "name": "Castcrafter Guard",
+  "description": "Pflicht-Mod: meldet dem Server die installierten Mods (Anti-Cheat).",
+  "authors": ["Castcrafter"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["de.castcrafter.guard.GuardMod"],
+    "client": ["de.castcrafter.guard.GuardClient"]
+  },
+  "depends": {
+    "fabricloader": "*",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "pack_name": "Castcrafter CA14 Misch",
+  "manifest_url": "https://DEIN-NAME.github.io/DEIN-REPO/manifest.json",
+  "client_id": "HIER-AZURE-CLIENT-ID-EINTRAGEN",
+  "default_ram_mb": 4096
+}

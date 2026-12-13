@@ -1,0 +1,22 @@
+{
+  "name": "Castcrafter CA14 Misch",
+  "version": "1.0.0",
+  "minecraft": "26.3",
+  "fabric_loader": "",
+  "base_url": "https://DEIN-NAME.github.io/DEIN-REPO/",
+  "changelog": "Erste Version des Modpacks.",
+  "server": {
+    "name": "Castcrafter",
+    "address": "mc.example.de"
+  },
+  "locked": [
+    "mods/castcrafter-guard.jar"
+  ],
+  "keep_local": [],
+  "blocked": [
+    "axiom",
+    "flashback",
+    "voxy",
+    "litematica"
+  ]
+}

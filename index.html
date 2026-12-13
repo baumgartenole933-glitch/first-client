@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Castcrafter Launcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <!-- Obere Leiste -->
+  <header class="topbar" data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region>
+      <span class="logo" data-tauri-drag-region></span>
+      <span id="brand-name" data-tauri-drag-region>Castcrafter</span>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-view="home">Start</button>
+      <button class="nav-btn" data-view="mods">Mods</button>
+      <button class="nav-btn" data-view="resourcepacks">Resource Packs</button>
+      <button class="nav-btn" data-view="datapacks">Data Packs</button>
+      <button class="nav-btn" data-view="settings">Einstellungen</button>
+    </nav>
+
+    <div class="spacer" data-tauri-drag-region></div>
+
+    <button id="account-chip" class="account-chip" title="Konto">
+      <span id="account-avatar" class="avatar">?</span>
+      <span id="account-name">Nicht angemeldet</span>
+    </button>
+
+    <div class="win-controls">
+      <button id="win-min" title="Minimieren">&#8211;</button>
+      <button id="win-max" title="Maximieren">&#9633;</button>
+      <button id="win-close" class="close" title="Schließen">&#10005;</button>
+    </div>
+  </header>
+
+  <div id="update-banner" class="update-banner hidden">
+    <span id="update-text"></span>
+    <button id="update-install" class="btn small">Jetzt aktualisieren</button>
+  </div>
+
+  <main>
+    <!-- START -->
+    <section id="view-home" class="view active">
+      <div class="home">
+        <div class="pill">Modpack</div>
+        <h1 id="home-title">Castcrafter CA14 Misch</h1>
+        <p id="home-meta" class="muted">Lade Informationen…</p>
+
+        <button id="play-btn" class="play">SPIELEN</button>
+
+        <div class="progress-wrap">
+          <div class="progress"><div id="progress-bar"></div></div>
+          <p id="progress-label" class="muted small-text">&nbsp;</p>
+        </div>
+      </div>
+
+      <div id="server-card" class="card server-card hidden">
+        <div class="row">
+          <span id="server-dot" class="dot"></span>
+          <strong id="server-name">Server</strong>
+        </div>
+        <div id="server-detail" class="muted small-text">…</div>
+      </div>
+
+      <button id="changelog-btn" class="card changelog-btn hidden">
+        <span>Was ist neu?</span>
+        <span id="changelog-badge" class="badge hidden">neu</span>
+      </button>
+    </section>
+
+    <!-- MODS -->
+    <section id="view-mods" class="view">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>Mods</h2>
+            <p id="mods-count" class="muted small-text"></p>
+          </div>
+          <div class="page-actions">
+            <input id="mods-filter" class="input" placeholder="Suchen…" />
+            <button id="mods-add-file" class="btn">Datei hinzufügen</button>
+            <button id="mods-add-modrinth" class="btn primary">Von Modrinth</button>
+          </div>
+        </div>
+        <div id="mods-list" class="list"></div>
+      </div>
+    </section>
+
+    <!-- RESOURCE PACKS -->
+    <section id="view-resourcepacks" class="view">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>Resource Packs</h2>
+            <p id="rp-count" class="muted small-text"></p>
+          </div>
+          <div class="page-actions">
+            <button id="rp-add" class="btn primary">Resource Pack hinzufügen</button>
+          </div>
+        </div>
+        <div id="rp-list" class="list"></div>
+      </div>
+    </section>
+
+    <!-- DATA PACKS -->
+    <section id="view-datapacks" class="view">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2>Data Packs</h2>
+            <p class="muted small-text">Data Packs gehören in Minecraft immer zu einer Welt.</p>
+          </div>
+          <div class="page-actions">
+            <select id="dp-world" class="input"></select>
+            <button id="dp-add" class="btn primary">Data Pack hinzufügen</button>
+          </div>
+        </div>
+        <div id="dp-list" class="list"></div>
+      </div>
+    </section>
+
+    <!-- EINSTELLUNGEN -->
+    <section id="view-settings" class="view">
+      <div class="page">
+        <div class="page-head"><h2>Einstellungen</h2></div>
+
+        <div class="settings-grid">
+          <div class="card">
+            <h3>Spiel</h3>
+            <label class="field">
+              <span>Arbeitsspeicher: <strong id="ram-label">4 GB</strong></span>
+              <input id="set-ram" type="range" min="1024" max="16384" step="512" />
+              <small class="muted">Auf schwachen PCs 2–4 GB. Mehr ist nicht automatisch schneller.</small>
+            </label>
+            <label class="field">
+              <span>Java-Pfad (leer = automatisch)</span>
+              <input id="set-java" class="input" placeholder="Automatisch" />
+            </label>
+            <label class="field">
+              <span>Zusätzliche JVM-Argumente</span>
+              <input id="set-jvm" class="input" placeholder="z. B. -XX:+UseG1GC" />
+            </label>
+            <div class="field two">
+              <label><span>Fensterbreite</span><input id="set-width" class="input" type="number" min="0" placeholder="Standard" /></label>
+              <label><span>Fensterhöhe</span><input id="set-height" class="input" type="number" min="0" placeholder="Standard" /></label>
+            </div>
+            <label class="check"><input id="set-fullscreen" type="checkbox" /> Vollbild starten</label>
+          </div>
+
+          <div class="card">
+            <h3>Launcher</h3>
+            <label class="check"><input id="set-autoupdate" type="checkbox" /> Modpack beim Start automatisch aktualisieren</label>
+            <label class="check"><input id="set-hide" type="checkbox" /> Launcher beim Spielstart ausblenden</label>
+
+            <h3 class="mt">Wartung</h3>
+            <div class="btn-row">
+              <button id="btn-repair" class="btn">Dateien reparieren</button>
+              <button class="btn" data-open="instance">Spielordner</button>
+              <button class="btn" data-open="mods">Mods-Ordner</button>
+              <button class="btn" data-open="crash-reports">Crash-Reports</button>
+              <button id="btn-logs" class="btn">Logs ansehen</button>
+            </div>
+
+            <h3 class="mt">Konto</h3>
+            <p id="settings-account" class="muted small-text"></p>
+            <div class="btn-row">
+              <button id="btn-login" class="btn primary">Anmelden</button>
+              <button id="btn-logout" class="btn danger">Abmelden</button>
+            </div>
+
+            <h3 class="mt">Über</h3>
+            <p id="about" class="muted small-text"></p>
+            <button id="btn-check-update" class="btn small">Nach Launcher-Update suchen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Anmelde-Dialog -->
+  <div id="modal-login" class="modal hidden">
+    <div class="modal-box">
+      <h3>Mit Microsoft anmelden</h3>
+      <p id="login-hint" class="muted">Melde dich mit dem Konto an, das Minecraft: Java Edition besitzt.</p>
+      <div id="login-code-wrap" class="hidden">
+        <p class="muted small-text">Gib diesen Code auf der geöffneten Seite ein:</p>
+        <div id="login-code" class="code">----</div>
+        <div class="btn-row center">
+          <button id="login-copy" class="btn small">Code kopieren</button>
+          <button id="login-open" class="btn small">Seite öffnen</button>
+        </div>
+      </div>
+      <p id="login-error" class="error hidden"></p>
+      <div class="btn-row center">
+        <button id="login-start" class="btn primary">Anmelden</button>
+        <button id="login-cancel" class="btn">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modrinth-Dialog -->
+  <div id="modal-modrinth" class="modal hidden">
+    <div class="modal-box wide">
+      <div class="page-head">
+        <h3>Mods von Modrinth</h3>
+        <button id="mr-close" class="btn small">Schließen</button>
+      </div>
+      <p class="muted small-text">Es werden nur Fabric-Mods für die Version des Modpacks angezeigt.</p>
+      <div class="row gap">
+        <input id="mr-query" class="input grow" placeholder="Mod suchen, z. B. Mod Menu" />
+        <button id="mr-search" class="btn primary">Suchen</button>
+      </div>
+      <div id="mr-results" class="list modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Changelog-Dialog -->
+  <div id="modal-changelog" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="changelog-title">Änderungen</h3>
+      <pre id="changelog-text" class="changelog-text"></pre>
+      <div class="btn-row center"><button id="changelog-close" class="btn primary">Schließen</button></div>
+    </div>
+  </div>
+
+  <!-- Log-Dialog -->
+  <div id="modal-logs" class="modal hidden">
+    <div class="modal-box wide">
+      <div class="page-head">
+        <h3>Logs</h3>
+        <div class="btn-row">
+          <button id="logs-game" class="btn small">Start-Ausgabe</button>
+          <button id="logs-latest" class="btn small">latest.log</button>
+          <button id="logs-copy" class="btn small primary">Kopieren</button>
+          <button id="logs-close" class="btn small">Schließen</button>
+        </div>
+      </div>
+      <pre id="logs-text" class="log-text"></pre>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
